@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TestLab — Conceitos de Teste de Software</title>
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    
+  </head>
+  <body>
+    <div id="app">
+      <!-- NAV -->
+      <nav>
+        <div class="nav-brand"><span>◈</span> TestLab</div>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link active" href="#" data-page="home">home</a></li>
+          <li><a class="nav-link" href="#" data-page="geral">geral</a></li>
+          <li>
+            <a class="nav-link" href="#" data-page="pesquisa">pesquisa</a>
+          </li>
+          <li><a class="nav-link" href="#" data-page="random">random</a></li>
+        </ul>
+      </nav>
+
+      <!-- MAIN -->
+      <main>
+        <div id="error-banner" class="error-banner"></div>
+
+        <!-- ─── HOME ─── -->
+        <section id="page-home" class="page active">
+          <div class="hero">
+            <div class="eyebrow">◈ Documentação Interativa</div>
+            <h1>
+              Conceitos de<br /><span class="highlight">Teste de Software</span>
+            </h1>
+            <p>
+              Base de conhecimento técnica sobre tipos, técnicas, níveis e
+              práticas de testes em sistemas backend. Conectado ao servidor
+              Express via REST API.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" onclick="navigate('geral')">
+                Ver todos os conceitos →
+              </button>
+              <button class="btn btn-ghost" onclick="navigate('random')">
+                Surpreenda-me ⟡
+              </button>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div
+                class="feature-icon"
+                style="background: rgba(95, 255, 176, 0.08)"
+              >
+                📚
+              </div>
+              <h3>Catálogo Geral</h3>
+              <p>
+                Explore todos os conceitos organizados por categoria com filtros
+                rápidos.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div
+                class="feature-icon"
+                style="background: rgba(123, 140, 255, 0.08)"
+              >
+                🔍
+              </div>
+              <h3>Pesquisa Inteligente</h3>
+              <p>
+                Busque por título, descrição ou palavras-chave em tempo real.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div
+                class="feature-icon"
+                style="background: rgba(255, 204, 95, 0.08)"
+              >
+                ⟡
+              </div>
+              <h3>Conceito Aleatório</h3>
+              <p>
+                Aprenda um conceito novo a cada clique com o modo randômico.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div
+                class="feature-icon"
+                style="background: rgba(255, 107, 107, 0.08)"
+              >
+                🔗
+              </div>
+              <h3>Relacionados</h3>
+              <p>
+                Navegue entre conceitos relacionados diretamente pelo código
+                identificador.
+              </p>
+            </div>
+          </div>
+
+          <div class="readme-section">
+            <h2>Sobre o projeto</h2>
+            <p>
+              Esta interface consome uma API REST local (Express.js + Node.js)
+              que lê e escreve em um arquivo
+              <code
+                style="
+                  font-family: var(--font-mono);
+                  color: var(--accent);
+                  font-size: 0.85em;
+                "
+                >data.json</code
+              >. Os conceitos abrangem as principais dimensões do teste de
+              software moderno com foco em sistemas backend.
+            </p>
+            <p>
+              O campo
+              <strong style="color: var(--text)">relacionados</strong> de cada
+              conceito aponta para os códigos de outros conceitos na base.
+              Clicar em qualquer código de relacionado abre o conceito
+              correspondente diretamente.
+            </p>
+          </div>
+
+          <div class="readme-section">
+            <h2>Endpoints disponíveis</h2>
+            <div class="endpoint-list">
+              <div class="endpoint">
+                <span class="method method-get">GET</span
+                ><span class="endpoint-path">/data</span
+                ><span
+                  style="
+                    color: var(--muted);
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                  "
+                  >Retorna todos os itens</span
+                >
+              </div>
+              <div class="endpoint">
+                <span class="method method-get">GET</span
+                ><span class="endpoint-path">/data/:id</span
+                ><span
+                  style="
+                    color: var(--muted);
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                  "
+                  >Retorna item por id</span
+                >
+              </div>
+              <div class="endpoint">
+                <span class="method method-post">POST</span
+                ><span class="endpoint-path">/data</span
+                ><span
+                  style="
+                    color: var(--muted);
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                  "
+                  >Adiciona novo item</span
+                >
+              </div>
+              <div class="endpoint">
+                <span class="method method-put">PUT</span
+                ><span class="endpoint-path">/data/:id</span
+                ><span
+                  style="
+                    color: var(--muted);
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                  "
+                  >Substitui item pelo id</span
+                >
+              </div>
+              <div class="endpoint">
+                <span class="method method-patch">PATCH</span
+                ><span class="endpoint-path">/data/:id</span
+                ><span
+                  style="
+                    color: var(--muted);
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                  "
+                  >Atualiza item parcialmente</span
+                >
+              </div>
+              <div class="endpoint">
+                <span class="method method-del">DELETE</span
+                ><span class="endpoint-path">/data/:id</span
+                ><span
+                  style="
+                    color: var(--muted);
+                    margin-left: auto;
+                    font-size: 0.75rem;
+                  "
+                  >Remove item pelo id</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="readme-section">
+            <h2>Estrutura de um conceito</h2>
+            <div class="schema-block">
+              <span class="schema-key">{</span><br />
+              &nbsp; <span class="schema-key">"id"</span>:
+              <span class="schema-type">number</span>,<br />
+              &nbsp; <span class="schema-key">"codigo"</span>:
+              <span class="schema-type">number</span
+              >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                class="schema-null"
+                >// ex: 2.1, 4.3</span
+              ><br />
+              &nbsp; <span class="schema-key">"titulo"</span>:
+              <span class="schema-str">string</span>,<br />
+              &nbsp; <span class="schema-key">"categoria"</span>:
+              <span class="schema-str">string</span>,<br />
+              &nbsp; <span class="schema-key">"subCategoria"</span>:
+              <span class="schema-str">string</span> |
+              <span class="schema-null">null</span>,<br />
+              &nbsp; <span class="schema-key">"descricao"</span>:
+              <span class="schema-str">string</span>,<br />
+              &nbsp; <span class="schema-key">"descricaoCurta"</span>:
+              <span class="schema-str">string</span>,<br />
+              &nbsp; <span class="schema-key">"palavrasChave"</span>:
+              <span class="schema-str">string[]</span>,<br />
+              &nbsp; <span class="schema-key">"exemplos"</span>:
+              <span class="schema-str">string[]</span>,<br />
+              &nbsp; <span class="schema-key">"relacionados"</span>:
+              <span class="schema-str">string[]</span
+              >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-null"
+                >// códigos clicáveis</span
+              ><br />
+              <span class="schema-key">}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── GERAL ─── -->
+        <section id="page-geral" class="page">
+          <div class="page-header">
+            <div class="eyebrow">◈ Catálogo</div>
+            <h1>Todos os <span class="highlight">Conceitos</span></h1>
+          </div>
+          <div id="filter-row" class="filter-row"></div>
+          <div id="count-geral" class="count-badge"></div>
+          <div id="loader-geral" class="loader">
+            <div class="spinner"></div>
+          </div>
+          <div id="grid-geral" class="concept-grid"></div>
+        </section>
+
+        <!-- ─── PESQUISA ─── -->
+        <section id="page-pesquisa" class="page">
+          <div class="page-header">
+            <div class="eyebrow">◈ Busca</div>
+            <h1><span class="highlight">Pesquisa</span></h1>
+            <p style="margin-top: 8px">
+              Busca por título, descrição, palavras-chave e exemplos.
+            </p>
+          </div>
+          <div class="search-bar">
+            <span class="search-icon">⌕</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="ex: caixa branca, mock, integração…"
+              autocomplete="off"
+            />
+            <button class="search-clear" id="search-clear" title="Limpar">
+              ✕
+            </button>
+          </div>
+          <div id="count-pesquisa" class="count-badge"></div>
+          <div id="grid-pesquisa" class="concept-grid"></div>
+        </section>
+
+        <!-- ─── RANDOM ─── -->
+        <section id="page-random" class="page">
+          <div class="random-wrap">
+            <div class="eyebrow">◈ Modo Aleatório</div>
+            <h1>Conceito <span class="highlight">Aleatório</span></h1>
+            <p>
+              Clique no botão para sortear um conceito da base e expandir seu
+              conhecimento.
+            </p>
+            <div
+              id="random-card-wrap"
+              style="width: 100%; max-width: 640px"
+            ></div>
+            <button class="random-btn" id="random-btn">
+              ⟡ &nbsp;Sortear conceito
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>◈ TestLab — Conceitos de Teste de Software</span>
+        <span
+          >API:
+          <strong style="color: var(--accent)">localhost:3000</strong></span
+        >
+      </footer>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal">
+        <div class="modal-header">
+          <div class="modal-meta">
+            <div class="modal-codes" id="modal-codes"></div>
+            <div class="modal-title" id="modal-title"></div>
+            <div class="modal-cat" id="modal-cat"></div>
+          </div>
+          <button class="modal-close" id="modal-close" aria-label="Fechar">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </body>
+</html>
